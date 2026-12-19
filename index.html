@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijli Bill Bachao — one unit over 200 can double your bill</title>
+<meta name="description" content="Snap your electricity bill. See how many units you have left before you lose the 200-unit protected rate, what crossing would cost, and whether you were overbilled.">
+<meta name="theme-color" content="#1636E0">
+<meta property="og:title" content="Bijli Bill Bachao — one unit over 200 can double your bill">
+<meta property="og:description" content="Snap your bill. Know your units left, your daily limit, and what crossing 200 would cost you.">
+<meta property="og:image" content="https://bijli.ks-dev-mode.website/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@5.3.1/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/dseg@0.46.0/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/app.css?v=2">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#" data-go="home" aria-label="Bijli Bill Bachao home">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FFD21F"/><path d="M22.5 6 11 22.5h8L16.5 34 29 16.5h-8.2z" fill="#0E1530"/></svg>
+    <span class="brand-name">bijli<b>bill bachao</b></span>
+  </a>
+  <div class="top-actions">
+    <button class="lang" id="langBtn" type="button" aria-label="Switch language">
+      <span data-lang="en">EN</span><span data-lang="ur">Urdu</span>
+    </button>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="Rates and limits">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HOME -->
+<section class="view" id="view-home" data-view="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="kicker"><span class="dot" aria-hidden="true"></span><span data-i18n="kicker">For every Pakistani household on the 200-unit tariff</span></p>
+      <h1 class="display" data-i18n="heroTitle">One unit over 200 can double your bill.</h1>
+      <p class="lede" data-i18n="heroLede">Cross 200 once and you pay the higher rate for six months. Snap your bill and see your units left, your daily limit, and whether you were overbilled.</p>
+      <div class="cta-stack">
+        <label class="btn btn-volt btn-big" for="billInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span data-i18n="snapBill">Check my bill</span>
+        </label>
+        <input id="billInput" type="file" accept="image/*,application/pdf" hidden>
+        <div class="cta-row">
+          <button class="btn btn-glass" type="button" id="sampleBtn" data-i18n="trySample">See a sample bill</button>
+          <button class="btn btn-glass" type="button" data-go="manual" data-i18n="typeUnits">Type my units</button>
+        </div>
+        <p class="fine on-blue" data-i18n="formats">Photo, screenshot or the PDF e-bill from your email. Read once, never stored.</p>
+      </div>
+      <div class="resume" id="resumeBox" hidden>
+        <button class="btn btn-resume" type="button" data-go="result" id="resumeBtn"></button>
+      </div>
+    </div>
+
+    <figure class="cliff" id="cliff" aria-labelledby="cliffCap">
+      <div class="cliff-head">
+        <span class="cliff-tag" data-i18n="cliffTag">Try it: drag the meter</span>
+        <span class="cliff-state" id="cliffState">Protected</span>
+      </div>
+      <div class="lcd">
+        <span class="digits"><span class="seg-ghost" aria-hidden="true">888</span><span class="seg" id="cliffDigits">180</span></span>
+        <span class="lcd-unit">units</span>
+      </div>
+      <div class="cliff-track">
+        <div class="cliff-rail" aria-hidden="true"><div class="cliff-fill" id="cliffFill"></div><div class="cliff-tape"><span>200</span></div></div>
+        <input type="range" id="cliffRange" min="0" max="260" value="180" step="1" aria-label="Units used this month">
+      </div>
+      <div class="cliff-out">
+        <div>
+          <p class="k" data-i18n="cliffBill">This month’s energy charge</p>
+          <p class="v" id="cliffBill">Rs 2,094</p>
+        </div>
+        <div class="cliff-hit" id="cliffHit">
+          <p class="k" data-i18n="cliffSix">Extra over the next 6 months</p>
+          <p class="v" id="cliffSixV">Rs 0</p>
+        </div>
+      </div>
+      <figcaption class="cliff-cap" id="cliffCap" data-i18n="cliffCap">Base energy rate before taxes: Rs 10.54 and 13.01 a unit while protected, Rs 28.91 after crossing.</figcaption>
+    </figure>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-in" id="tickerIn"></div></div>
+
+  <section class="facts" aria-label="Why it matters">
+    <div class="fact">
+      <p class="fact-num">8.8<small>M</small></p>
+      <p class="fact-txt" data-i18n="fact1">households lost the protected rate in a single year.</p>
+    </div>
+    <div class="fact">
+      <p class="fact-num">13<small>→</small>29</p>
+      <p class="fact-txt" data-i18n="fact2">rupees per unit, base rate, the day you go from 200 to 201.</p>
+    </div>
+    <div class="fact">
+      <p class="fact-num">6<small>mo</small></p>
+      <p class="fact-txt" data-i18n="fact3">of higher bills after crossing once, even if you use less later.</p>
+    </div>
+  </section>
+
+  <section class="how" aria-label="How it works">
+    <h2 class="h2" data-i18n="howTitle">Your bill, read in eight seconds.</h2>
+    <ol class="steps">
+      <li><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b data-i18n="how1t">Snap the bill</b><span data-i18n="how1">Any company: LESCO, K-Electric, IESCO, MEPCO, FESCO, GEPCO, PESCO, HESCO and more.</span></li>
+      <li><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h16M7 18V9m5 9V5m5 13v-6"/></svg></span><b data-i18n="how2t">Get your budget</b><span data-i18n="how2">Units left, a daily limit, and the date you’ll cross at your current pace.</span></li>
+      <li><span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 20h18z"/><path d="M12 10v4m0 3v.5"/></svg></span><b data-i18n="how3t">Catch overbilling</b><span data-i18n="how3">Late readings, numbers that don’t add up, and bills just over 200. We write the complaint for you.</span></li>
+    </ol>
+  </section>
+</section>
+
+<!-- READING -->
+<section class="view view-pad" id="view-reading" data-view="reading" hidden>
+  <div class="scan">
+    <div class="scan-frame">
+      <img id="scanImg" alt="">
+      <div class="scan-beam" aria-hidden="true"></div>
+    </div>
+    <p class="scan-status" role="status" aria-live="polite" id="scanStatus" data-i18n="reading1">Reading your bill…</p>
+    <ul class="scan-steps" id="scanSteps">
+      <li data-i18n="step1">Finding units and reading dates</li>
+      <li data-i18n="step2">Reading 12 months of history</li>
+      <li data-i18n="step3">Checking for overbilling</li>
+    </ul>
+  </div>
+</section>
+
+<!-- MANUAL -->
+<section class="view view-pad" id="view-manual" data-view="manual" hidden>
+  <div class="narrow">
+    <button class="back" type="button" data-go="home" data-i18n="back">Back</button>
+    <h2 class="h2" data-i18n="manualTitle">Type it from your bill</h2>
+    <p class="lede small" data-i18n="manualLede">Units this month are enough. Add the history for a sharper forecast and the overbilling check.</p>
+    <form id="manualForm" class="form card" novalidate>
+      <div class="field-row">
+        <label class="field"><span data-i18n="fUnits">Units on this bill</span>
+          <input name="units" type="number" inputmode="numeric" min="0" max="5000" required placeholder="e.g. 186"></label>
+        <label class="field"><span data-i18n="fReadDate">Reading date</span>
+          <input name="readingDate" type="date"></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span data-i18n="fPres">Present meter reading</span>
+          <input name="presReading" type="number" inputmode="numeric" min="0" placeholder="optional"></label>
+        <label class="field"><span data-i18n="fAmount">Bill amount (Rs)</span>
+          <input name="amount" type="number" inputmode="numeric" min="0" placeholder="optional"></label>
+      </div>
+      <label class="field"><span data-i18n="fDisco">Electricity company</span>
+        <select name="disco">
+          <option>LESCO</option><option>K-Electric</option><option>IESCO</option><option>MEPCO</option><option>FESCO</option><option>GEPCO</option><option>PESCO</option><option>HESCO</option><option>SEPCO</option><option>QESCO</option><option>TESCO</option><option>HAZECO</option><option value="Other" data-i18n="other">Other</option>
+        </select></label>
+      <fieldset class="hist-field">
+        <legend data-i18n="fHistory">Last 12 months (from the history on your bill)</legend>
+        <div class="hist-inputs" id="histInputs"></div>
+      </fieldset>
+      <button class="btn btn-ink" type="submit" data-i18n="seeResult">See my budget</button>
+    </form>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="view-result" data-view="result" hidden>
+  <div class="report-hero">
+    <div class="report-in">
+      <div class="res-head">
+        <div>
+          <p class="res-meta" id="resMeta"></p>
+          <h2 class="res-title" id="resTitle"></h2>
+        </div>
+        <span class="badge" id="resBadge"></span>
+      </div>
+
+      <article class="meter-card" id="meterMain">
+        <div class="meter-top">
+          <p class="meter-label" id="meterLabel"></p>
+          <button class="chip" type="button" id="editRead">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+            <span data-i18n="updateReading">Enter today’s meter reading</span>
+          </button>
+        </div>
+        <div class="lcd big">
+          <span class="digits"><span class="seg-ghost" aria-hidden="true">888</span><span class="seg" id="mainDigits">000</span></span>
+          <span class="lcd-unit">units</span>
+        </div>
+        <div class="bar" id="mainBar">
+          <div class="bar-fill" id="mainFill"></div>
+          <div class="bar-proj" id="mainProj"></div>
+          <div class="bar-tape"><span id="limitLabel">200</span></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+        <dl class="budget">
+          <div><dt data-i18n="unitsLeft">Units left</dt><dd id="bLeft">–</dd></div>
+          <div><dt data-i18n="daysLeft">Days to next reading</dt><dd id="bDays">–</dd></div>
+          <div><dt data-i18n="perDay">Your daily limit</dt><dd id="bDaily">–</dd></div>
+        </dl>
+        <form class="reading-box" id="readingBox" hidden>
+          <label class="field"><span data-i18n="todayReading">What does your meter show today?</span>
+            <input id="todayReading" type="number" inputmode="numeric" min="0" placeholder="e.g. 08671"></label>
+          <p class="fine" id="readingHint"></p>
+          <div class="cta-row">
+            <button class="btn btn-ink" type="submit" data-i18n="saveReading">Save reading</button>
+            <button class="btn btn-line" type="button" id="cancelReading" data-i18n="cancel">Cancel</button>
+          </div>
+        </form>
+      </article>
+    </div>
+  </div>
+
+  <div class="report">
+    <section class="panel" id="penaltyPanel">
+      <div class="panel-head">
+        <h3 class="h3" data-i18n="histTitle">Your last 12 months</h3>
+        <p class="legend"><i class="lg over"></i><span data-i18n="lgOver">over the limit</span><i class="lg tape"></i><span data-i18n="lgLine">the limit</span></p>
+      </div>
+      <div class="chart" id="chart" role="img"></div>
+      <div class="timeline" id="timeline" hidden></div>
+      <p class="penalty" id="penalty"></p>
+    </section>
+
+    <section class="panel cost" id="costBlock">
+      <h3 class="h3" data-i18n="costTitle">What crossing the limit would cost you</h3>
+      <div class="cost-cols">
+        <div class="cost-col safe"><p class="cost-k" id="costSafeK"></p><p class="cost-v" id="costSafe"></p></div>
+        <div class="cost-arrow" aria-hidden="true">→</div>
+        <div class="cost-col danger"><p class="cost-k" id="costOverK"></p><p class="cost-v" id="costOver"></p></div>
+      </div>
+      <p class="cost-total" id="costTotal"></p>
+      <p class="fine" data-i18n="costFine">Energy charges only, before taxes, fixed charges and fuel adjustment. Change the rates in settings.</p>
+    </section>
+
+    <section class="panel" id="checkBlock">
+      <h3 class="h3" data-i18n="checkTitle">Overbilling check</h3>
+      <ul class="checks" id="checks"></ul>
+      <button class="btn btn-ink" type="button" id="letterBtn" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+        <span data-i18n="writeComplaint">Write my complaint letter</span>
+      </button>
+    </section>
+
+    <section class="panel" id="tipsBlock">
+      <h3 class="h3" data-i18n="tipsTitle">Where your units can go</h3>
+      <p class="fine" data-i18n="tipsLede">Roughly what each habit adds in a month. Tap one you can cut and watch your forecast move.</p>
+      <ul class="tips" id="tips"></ul>
+    </section>
+  </div>
+
+  <div class="share-bar">
+    <button class="btn btn-volt" type="button" id="shareBtn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>
+      <span data-i18n="share">Share on WhatsApp</span>
+    </button>
+    <button class="btn btn-line" type="button" data-go="home" data-i18n="newBill">Check another bill</button>
+  </div>
+</section>
+
+<!-- ERROR -->
+<section class="view view-pad" id="view-error" data-view="error" hidden>
+  <div class="narrow">
+    <h2 class="h2" id="errTitle" data-i18n="errTitle">We couldn’t read that bill</h2>
+    <p class="lede small" id="errMsg"></p>
+    <div class="cta-stack">
+      <label class="btn btn-ink" for="billInput" data-i18n="tryAnother">Try another photo</label>
+      <button class="btn btn-line" type="button" data-go="manual" data-i18n="typeUnits">Type my units</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p data-i18n="footNote">Rates and rules from NEPRA and the Power Division, December 2026. Estimates, not your official bill.</p>
+    <p><span data-i18n="footBuilt">Built for Banao Express by Kreative Splash.</span> <a href="https://github.com/HuzaifaJam1999/bijli-bill-bachao" rel="noopener">GitHub</a></p>
+  </div>
+</footer>
+
+<dialog id="settings" class="sheet">
+  <form method="dialog" class="form" id="settingsForm">
+    <h3 class="h3" data-i18n="setTitle">Rates and limits</h3>
+    <p class="fine" data-i18n="setLede">The government is discussing moving the limit to 250 units. If it changes, change it here.</p>
+    <label class="field"><span data-i18n="sLimit">Protected limit (units a month)</span><input name="limit" type="number" min="50" max="1000"></label>
+    <label class="field"><span data-i18n="sPenalty">Months you stay unprotected after crossing</span><input name="penalty" type="number" min="0" max="12"></label>
+    <div class="field-row">
+      <label class="field"><span data-i18n="sR1">Rs/unit, 1–100</span><input name="r1" type="number" step="0.01"></label>
+      <label class="field"><span data-i18n="sR2">Rs/unit, 101–limit</span><input name="r2" type="number" step="0.01"></label>
+    </div>
+    <label class="field"><span data-i18n="sR3">Rs/unit after crossing</span><input name="r3" type="number" step="0.01"></label>
+    <div class="cta-row">
+      <button class="btn btn-ink" value="save" data-i18n="save">Save</button>
+      <button class="btn btn-line" value="reset" type="submit" id="resetRates" data-i18n="reset">Reset to defaults</button>
+    </div>
+    <button class="link-btn danger-link" type="button" id="clearData" data-i18n="clearData">Delete my saved bill from this phone</button>
+  </form>
+</dialog>
+
+<dialog id="letter" class="sheet">
+  <div class="form">
+    <h3 class="h3" data-i18n="letterTitle">Your complaint letter</h3>
+    <p class="fine" data-i18n="letterLede">Fill in your name and reference number, then submit it at your SDO office, or file it with your company’s complaint service or NEPRA’s online complaint portal.</p>
+    <textarea id="letterText" rows="14" spellcheck="true"></textarea>
+    <div class="cta-row">
+      <button class="btn btn-ink" type="button" id="copyLetter" data-i18n="copy">Copy letter</button>
+      <button class="btn btn-line" type="button" id="closeLetter" data-i18n="close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js?v=2" defer></script>
+</body>
+</html>
